@@ -17,6 +17,7 @@ import {
 	formatBoardDeparture,
 	parseStopDepartures,
 	diffArrivals,
+	refreshArrivalMinutes,
 	alertTone,
 	parseScreenParams,
 	computeScreenWindow,
@@ -429,6 +430,31 @@ describe('formatters', () => {
 			expect(result).toBe(n);
 			expect(result).not.toBe(p);
 		});
+	});
+});
+
+describe('refreshArrivalMinutes', () => {
+	const now = new Date('2026-12-15T10:00:00Z');
+	const row = (minutesAway) => ({
+		tripId: `trip-${minutesAway}`,
+		min: 5,
+		departureAt: now.getTime() + minutesAway * 60000
+	});
+
+	test('counts minutes from the departure time, not from the last fetch', () => {
+		const [result] = refreshArrivalMinutes([row(2)], now);
+		expect(result.min).toBe(2);
+	});
+
+	test('drops rows that departed more than two minutes ago', () => {
+		const result = refreshArrivalMinutes([row(-20), row(-2), row(4)], now);
+		expect(result.map((a) => a.tripId)).toEqual(['trip--2', 'trip-4']);
+	});
+
+	test('keeps the same object when the minutes have not changed', () => {
+		const unchanged = { tripId: 't', min: 3, departureAt: now.getTime() + 3 * 60000 };
+		const [result] = refreshArrivalMinutes([unchanged], now);
+		expect(result).toBe(unchanged);
 	});
 });
 

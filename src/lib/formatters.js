@@ -488,6 +488,15 @@ export function diffArrivals(prev, next) {
 	});
 }
 
+export function refreshArrivalMinutes(arrivals, now = new Date()) {
+	return arrivals
+		.map((a) => {
+			const min = Math.floor((a.departureAt - now.getTime()) / 60000);
+			return min === a.min ? a : { ...a, min };
+		})
+		.filter((a) => a.min >= -2);
+}
+
 /**
  * Normalize an OBA arrivals-and-departures-for-stop response into the board's
  * per-stop result model.
