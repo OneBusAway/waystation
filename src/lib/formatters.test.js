@@ -291,6 +291,23 @@ describe('formatters', () => {
 			expect(result.stale).toBe(false);
 		});
 
+		test('leaves out trips that end at the stop', () => {
+			const json = {
+				data: {
+					references: { stops: [{ id: '1_35317', name: 'Northgate Station - Bay 1' }] },
+					entry: {
+						arrivalsAndDepartures: [
+							{ tripId: '1_ends', routeShortName: '40', departureEnabled: false },
+							{ tripId: '1_starts', routeShortName: '67', departureEnabled: true },
+							{ tripId: '1_through', routeShortName: '61' }
+						]
+					}
+				}
+			};
+			const result = parseStopDepartures(json, '1_35317');
+			expect(result.departures.map((d) => d.tripId)).toEqual(['1_starts', '1_through']);
+		});
+
 		test('falls back to "Stop #<code>" for the name when references are absent', () => {
 			const result = parseStopDepartures(null, 'MTS_75057');
 			expect(result.stopName).toBe('STOP #75057');
