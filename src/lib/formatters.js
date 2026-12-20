@@ -515,7 +515,11 @@ export function parseStopDepartures(json, id) {
 		stopName,
 		direction: stopRecord?.direction ?? '',
 		stale: json?.stale === true,
-		departures: Array.isArray(departures) ? departures.map((dep) => ({ ...dep, stopName })) : [],
+		departures: Array.isArray(departures)
+			? departures
+					.filter((dep) => dep?.departureEnabled !== false)
+					.map((dep) => ({ ...dep, stopName }))
+			: [],
 		situations: json?.data?.references?.situations ?? []
 	};
 }
