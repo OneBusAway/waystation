@@ -11,6 +11,7 @@
 		hourCycleOption,
 		paginateArrivals,
 		parseStopDepartures,
+		refreshArrivalMinutes,
 		removeDuplicates,
 		sortEarliestDepartures
 	} from '$lib/formatters.js';
@@ -105,7 +106,7 @@
 						code: prev?.code ?? fallback.stopCode,
 						name: prev?.name ?? fallback.stopName,
 						direction: prev?.direction ?? fallback.direction,
-						arrivals: prev?.arrivals ?? [],
+						arrivals: refreshArrivalMinutes(prev?.arrivals ?? [], fetchNow),
 						failed: true
 					};
 				}
