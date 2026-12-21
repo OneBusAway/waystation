@@ -161,7 +161,7 @@ describe('formatters', () => {
 		const NOW = new Date('2026-05-26T17:00:00');
 		const baseDep = {
 			routeShortName: '30',
-			routeLongName: 'Old Town – UTC',
+			routeLongName: 'Old Town \u2013 UTC',
 			tripHeadsign: 'UTC',
 			tripId: 'MTS_abc',
 			scheduledDepartureTime: NOW.getTime() + 5 * 60_000
@@ -470,10 +470,10 @@ describe('splitStopName', () => {
 		});
 	});
 
-	test('handles en dash and em dash separators', () => {
-		expect(splitStopName('Main St – Bay 4').bay).toBe('Bay 4');
-		expect(splitStopName('Main St — Bay 4').bay).toBe('Bay 4');
-	});
+	        test('handles en dash and em dash separators', () => {
+                expect(splitStopName('Main St \u2013 Bay 4').bay).toBe('Bay 4');
+                expect(splitStopName('Main St \u2014 Bay 4').bay).toBe('Bay 4');
+        });
 
 	test('handles a parenthesised bay', () => {
 		expect(splitStopName('Transit Center (Bay C)')).toEqual({
