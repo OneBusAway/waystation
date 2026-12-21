@@ -146,6 +146,20 @@ describe('formatters', () => {
 			expect(sorted[2].scheduledDepartureTime).toBe(3000);
 		});
 
+		test('excludes arrival-only events but keeps departure-enabled events', () => {
+			const deps = [
+				{ departureEnabled: false, scheduledDepartureTime: 1000 },
+				{ departureEnabled: true, scheduledDepartureTime: 2000 },
+				{ scheduledDepartureTime: 3000 }
+			];
+
+			const result = sortEarliestDepartures(deps);
+
+			expect(result).toHaveLength(2);
+			expect(result[0].scheduledDepartureTime).toBe(2000);
+			expect(result[1].scheduledDepartureTime).toBe(3000);
+		});
+
 		test('removeDuplicates filters duplicates correctly', () => {
 			const deps = [
 				{ tripId: '1', scheduledDepartureTime: 1000 },
@@ -470,10 +484,10 @@ describe('splitStopName', () => {
 		});
 	});
 
-	        test('handles en dash and em dash separators', () => {
-                expect(splitStopName('Main St \u2013 Bay 4').bay).toBe('Bay 4');
-                expect(splitStopName('Main St \u2014 Bay 4').bay).toBe('Bay 4');
-        });
+	test('handles en dash and em dash separators', () => {
+		expect(splitStopName('Main St \u2013 Bay 4').bay).toBe('Bay 4');
+		expect(splitStopName('Main St \u2014 Bay 4').bay).toBe('Bay 4');
+	});
 
 	test('handles a parenthesised bay', () => {
 		expect(splitStopName('Transit Center (Bay C)')).toEqual({
