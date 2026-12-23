@@ -298,19 +298,19 @@ export function generateRandomID(tripID, stopID) {
  * @returns {Array} - Sorted array of valid departures in chronological order
  */
 export function sortEarliestDepartures(departures) {
-    const validDepartures = departures.filter((dep) => {
-        if (dep.departureEnabled === false) return false;
+	const validDepartures = departures.filter((dep) => {
+		if (dep.departureEnabled === false) return false;
 
-        const time = dep.predictedDepartureTime || dep.scheduledDepartureTime;
-        return time && time > 0;
-    });
+		const time = dep.predictedDepartureTime || dep.scheduledDepartureTime;
+		return time && time > 0;
+	});
 
-    return validDepartures.sort((a, b) => {
-        const timeA = a.predictedDepartureTime || a.scheduledDepartureTime;
-        const timeB = b.predictedDepartureTime || b.scheduledDepartureTime;
+	return validDepartures.sort((a, b) => {
+		const timeA = a.predictedDepartureTime || a.scheduledDepartureTime;
+		const timeB = b.predictedDepartureTime || b.scheduledDepartureTime;
 
-        return timeA - timeB;
-    });
+		return timeA - timeB;
+	});
 }
 
 /**
